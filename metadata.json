@@ -1,0 +1,7 @@
+{
+  "name": "Copy of VibeFlow Finance",
+  "description": "A modern, ultra-clean expense manager featuring AI-powered receipt analysis, recurring expense tracking, and rich financial insights.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en" class="theme-neon">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>VibeFlow Finance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+      /* THEME VARIABLES */
+      :root {
+        --bg: #09090b;
+        --panel: #18181b;
+        --border: #27272A;
+        --text: #FAFAFA;
+        --text-muted: #A1A1AA;
+        --accent: #E879F9; /* Fuchsia */
+        --accent-sec: #22D3EE; /* Cyan */
+      }
+
+      .theme-neon {
+        --bg: #09090b;
+        --panel: #121215;
+        --border: #27272A;
+        --text: #FAFAFA;
+        --text-muted: #A1A1AA;
+        --accent: #E879F9;
+        --accent-sec: #22D3EE;
+      }
+
+      .theme-light {
+        --bg: #F4F4F5;
+        --panel: #FFFFFF;
+        --border: #E4E4E7;
+        --text: #18181B;
+        --text-muted: #71717A;
+        --accent: #6366F1; /* Indigo */
+        --accent-sec: #06B6D4;
+      }
+
+      .theme-amoled {
+        --bg: #000000;
+        --panel: #000000;
+        --border: #333333;
+        --text: #FFFFFF;
+        --text-muted: #888888;
+        --accent: #FFFFFF;
+        --accent-sec: #CCCCCC;
+      }
+
+      .theme-midnight {
+        --bg: #0F172A; /* Slate 900 */
+        --panel: #1E293B; /* Slate 800 */
+        --border: #334155;
+        --text: #F8FAFC;
+        --text-muted: #94A3B8;
+        --accent: #38BDF8; /* Sky */
+        --accent-sec: #818CF8;
+      }
+
+      .theme-retro {
+        --bg: #FDF6E3; /* Solarized Lightish */
+        --panel: #EEE8D5;
+        --border: #D2D6D9;
+        --text: #002B36;
+        --text-muted: #586E75;
+        --accent: #CB4B16; /* Orange */
+        --accent-sec: #2AA198; /* Cyan */
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        -webkit-tap-highlight-color: transparent;
+        transition: background-color 0.5s ease, color 0.5s ease;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border); 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--text-muted); 
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      
+      /* Glass effect helper */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+      }
+      
+      .theme-light .glass-panel {
+         background: rgba(255, 255, 255, 0.6);
+         border: 1px solid rgba(0,0,0,0.05);
+      }
+    </style>
+
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              vibe: {
+                bg: 'var(--bg)',
+                panel: 'var(--panel)',
+                text: 'var(--text)',
+                textMuted: 'var(--text-muted)',
+                border: 'var(--border)',
+                accent: 'var(--accent)',
+                accentSec: 'var(--accent-sec)',
+                
+                /* Keep static colors for semantic meaning */
+                neonGreen: '#34D399',
+                neonBlue: '#60A5FA',
+                neonOrange: '#FBBF24',
+                neonPurple: '#A78BFA',
+                neonPink: '#F472B6',
+                success: '#34D399',
+                danger: '#F87171',
+                warning: '#FBBF24',
+              }
+            },
+            boxShadow: {
+              'glow': '0 0 20px -5px var(--accent)',
+              'glow-cyan': '0 0 20px -5px var(--accent-sec)',
+              'glow-green': '0 0 20px -5px rgba(52, 211, 153, 0.4)',
+              'glow-orange': '0 0 20px -5px rgba(251, 191, 36, 0.4)',
+            },
+            animation: {
+              'streak': 'streak 10s infinite linear', /* Slowed down from 3s to 10s */
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 3s ease-in-out infinite',
+              'loading-bar': 'loading 2.5s ease-in-out forwards',
+              'slide-up': 'slideUp 0.5s ease-out forwards',
+            },
+            keyframes: {
+              streak: {
+                '0%': { backgroundPosition: '200% 0', opacity: '0' },
+                '50%': { opacity: '0.4' }, /* Reduced opacity for subtlety */
+                '100%': { backgroundPosition: '-200% 0', opacity: '0' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-6px)' },
+              },
+              loading: {
+                '0%': { width: '0%' },
+                '100%': { width: '100%' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(20px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
